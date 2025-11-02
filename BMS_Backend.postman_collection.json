@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "BMS Backend API",
+    "_postman_id": "bms-backend-collection",
+    "description": "Sample Postman collection for BMS Backend APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Post Battery Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"battery_id\": \"1001\",\n  \"current\": 15.2,\n  \"voltage\": 48.7,\n  \"temperature\": 35.5,\n  \"time\": \"2024-08-19T10:00:00Z\"\n}"
+        },
+        "url": "{{base_url}}/api/battery/data"
+      }
+    },
+    {
+      "name": "Get Battery Data",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/battery/1001"
+      }
+    },
+    {
+      "name": "Get Field Data (Voltage Range)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/battery/1001/voltage?start=2024-08-19T10:00:00Z&end=2024-08-19T10:02:00Z"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    }
+  ]
+}

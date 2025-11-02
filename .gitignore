@@ -1,0 +1,19 @@
+# Node dependencies
+node_modules/
+npm-debug.log
+
+# Environment files
+.env
+
+# Docker stuff
+data/
+*.pid
+*.log
+
+# Build output
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
